@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bairoleto | Hamburguesería Artesanal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --branding-red: #e32b21; 
+            --off-white: #f0ede6;
+            --dark-bg: #121212;
+            --card-bg: #1a1a1a;
+            --wsp-green: #25d366;
+            --ig-gradient: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background: #000;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid var(--branding-red);
+        }
+        nav a {
+            color: var(--off-white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-family: 'Oswald';
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        nav a:hover { color: var(--branding-red); }
+
+        /* --- LÓGICA DE SECCIONES --- */
+        .section {
+            display: none; /* Ocultas por defecto */
+            min-height: 100vh;
+            padding: 100px 20px 60px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .active { display: block; } /* Solo se muestra la sección activa */
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 1. PRESENTACIÓN (HOME) --- */
+        #presentacion {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1550317144-ec2aa41c8526?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: none; /* Se vuelve flex con .active */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 0;
+        }
+        #presentacion.active { display: flex; }
+
+        .logo-container {
+            width: 200px; height: 200px;
+            border: 5px solid var(--branding-red);
+            box-shadow: 0 0 30px rgba(227, 43, 33, 0.4);
+            margin-bottom: 25px;
+        }
+        .logo-container img { width: 100%; height: 100%; object-fit: cover; }
+        .brand-title { font-size: 4.5rem; }
+
+        /* --- 2. MENÚ --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+        .burger-card { background: var(--card-bg); border: 1px solid #333; transition: 0.4s; }
+        .burger-card:hover { border-color: var(--branding-red); }
+        .burger-card img { width: 100%; height: 280px; object-fit: cover; }
+        .card-content { padding: 30px; text-align: center; }
+        .price { color: var(--branding-red); font-size: 2rem; font-weight: bold; margin: 15px 0; display: block; }
+
+        /* --- 3. PEDIDOS YA (DELIVERY) --- */
+        #pedidos { text-align: center; }
+        .pya-box {
+            background: #ff002e;
+            color: white;
+            padding: 40px;
+            display: inline-block;
+            border-radius: 10px;
+            margin-top: 50px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-family: 'Oswald';
+            transition: 0.3s;
+        }
+        .pya-box:hover { transform: scale(1.05); background: #e60029; }
+
+        /* --- 4. CONTACTO Y UBICACIÓN --- */
+        #contacto { text-align: center; }
+        .map-frame {
+            margin: 40px auto;
+            max-width: 900px;
+            height: 400px;
+            border: 4px solid var(--branding-red);
+            filter: grayscale(1) invert(0.9);
+        }
+
+        /* --- BOTONES COMUNES --- */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-wsp { background-color: var(--wsp-green); color: white; }
+        .btn-main { 
+            background: transparent; border: 2px solid var(--branding-red); 
+            color: white; width: auto; padding: 15px 50px; margin-top: 20px;
+        }
+
+        /* --- BOTONES FLOTANTES --- */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2000;
+        }
+        .float-btn {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+        .float-btn:hover { transform: scale(1.1); }
+        .float-wsp { background-color: var(--wsp-green); }
+        .float-ig { background: var(--ig-gradient); }
+
+        footer { padding: 50px; text-align: center; background: #000; border-top: 1px solid #222; color: #555; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a onclick="navegar('presentacion')">Presentación</a>
+        <a onclick="navegar('menu')">Menú</a>
+        <a onclick="navegar('pedidos')">Pedidos Ya</a>
+        <a onclick="navegar('contacto')">Contacto / Ubicación</a>
+    </nav>
+
+    <section id="presentacion" class="section active">
+        <div class="logo-container">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDwQ9lUOOZq9ggsEUjX0SyWERnwZgwVWvEkg&s" alt="Logo">
+        </div>
+        <h1 class="brand-title">BAIROLETO</h1>
+        <p style="font-size: 1.4rem; color: var(--branding-red); font-weight: bold; letter-spacing: 5px;">EL SABER DE LA REBELDÍA</p>
+        <a onclick="navegar('menu')" class="btn btn-main">ENTRAR AL REFUGIO</a>
+    </section>
+
+    <section id="menu" class="section">
+        <div style="text-align: center;"><h2 style="font-size: 3rem;">NUESTRO BOTÍN</h2></div>
+        <div class="menu-grid">
+            <div class="burger-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800" alt="La Bandida">
+                <div class="card-content">
+                    <h3>La Bandida</h3>
+                    <p>Doble medallón smash, cheddar, bacon crocante y salsa Bairoleto.</p>
+                    <span class="price">$9.500</span>
+                    <button class="btn btn-wsp" onclick="orderWSP('La Bandida')">Pedir por WhatsApp</button>
+                </div>
+            </div>
+            <div class="burger-card">
+                <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=800" alt="La Bairo">
+                <div class="card-content">
+                    <h3>La Bairo</h3>
+                    <p>Medallón 180g, provoleta asada, chimichurri y lechuga fresca.</p>
+                    <span class="price">$10.200</span>
+                    <button class="btn btn-wsp" onclick="orderWSP('La Bairo')">Pedir por WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedidos" class="section">
+        <h2 style="font-size: 3rem;">DELIVERY EXTERNO</h2>
+        <p style="margin-top: 20px;">¿Prefieres usar plataforma? Encuéntranos en Pedidos Ya.</p>
+        <a href="https://www.pedidosya.com.ar" target="_blank" class="pya-box">
+            <i class="fas fa-motorcycle"></i> IR A PEDIDOS YA
+        </a>
+    </section>
+
+    <section id="contacto" class="section">
+        <h2 style="font-size: 3rem;">EL REFUGIO</h2>
+        <div style="margin-top: 30px;">
+            <p>📍 Av. Juan B. Justo 177, Mendoza</p>
+            <p>📱 WhatsApp: +54 9 261 XXX XXXX</p>
+            <p>⏰ Martes a Domingos: 20:00 a 00:30 hs</p>
+        </div>
+        <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3350.1234!2d-68.858!3d-32.89!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDUzJzI0LjAiUyA2OMKwNTEnMjguOCJX!5e0!3m2!1ses!2sar!4v1620000000000!5m2!1ses!2sar" width="100%" height="100%" style="border:0;" allowfullscreen=""></iframe>
+        </div>
+    </section>
+
+    <div class="floating-container">
+        <a href="https://www.instagram.com/bairoletohamburguesas/" target="_blank" class="float-btn float-ig">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/549261000000" target="_blank" class="float-btn float-wsp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <footer>
+        <p>© 2024 BAIROLETO BURGER MENDOZA | LEYENDA URBANA</p>
+    </footer>
+
+    <script>
+        // Función para cambiar secciones
+        function navegar(idSeccion) {
+            // Ocultar todas
+            const secciones = document.querySelectorAll('.section');
+            secciones.forEach(s => s.classList.remove('active'));
+
+            // Mostrar la elegida
+            document.getElementById(idSeccion).classList.add('active');
+
+            // Subir al inicio
+            window.scrollTo(0, 0);
+        }
+
+        // Función WhatsApp
+        function orderWSP(nombre) {
+            const tel = "549261000000"; // Reemplaza por el real
+            const msg = encodeURIComponent(`¡Hola! Quiero pedir la burger: ${nombre}.`);
+            window.open(`https://wa.me/${tel}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
